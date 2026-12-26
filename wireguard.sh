@@ -509,7 +509,8 @@ H1 = ${AWG_H1}
 H2 = ${AWG_H2}
 H3 = ${AWG_H3}
 H4 = ${AWG_H4}
-${decoy_lines}${awg3_extra:+${awg3_extra}
+${decoy_lines:+${decoy_lines}
+}${awg3_extra:+${awg3_extra}
 }
 [Peer]
 PublicKey = ${SERVER_PUB_KEY}
@@ -540,7 +541,8 @@ H1 = 1
 H2 = 2
 H3 = 3
 H4 = 4
-${decoy_lines}MTU = ${AWG_MTU}
+${decoy_lines:+${decoy_lines}
+}MTU = ${AWG_MTU}
 
 [Peer]
 PublicKey = ${SERVER_PUB_KEY}
