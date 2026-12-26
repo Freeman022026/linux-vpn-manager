@@ -45,8 +45,8 @@ detect_config() {
     # WireGuard interface
     WG_IFACE=""
     for iface in $(ip -o link show | awk -F': ' '{print $2}'); do
-        if ip link show "$iface" 2>/dev/null | grep -q 'POINTOPOINT'; then
-            if ip addr show "$iface" 2>/dev/null | grep -q 'inet '; then
+        if grep -q 'POINTOPOINT' < <(ip link show "$iface" 2>/dev/null); then
+            if grep -q 'inet ' < <(ip addr show "$iface" 2>/dev/null); then
                 WG_IFACE="$iface"
                 break
             fi
@@ -81,7 +81,7 @@ detect_config() {
     if [ -z "$XRAY_PORT" ]; then
         # try common xray/reality ports
         for port in 443 8443 48721; do
-            if ss -tlnp 2>/dev/null | grep -q ":${port} "; then
+            if grep -q ":${port} " < <(ss -tlnp 2>/dev/null); then
                 XRAY_PORT="$port"
                 break
             fi

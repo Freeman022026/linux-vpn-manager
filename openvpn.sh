@@ -31,9 +31,9 @@ setup_pki() {
     mkdir -p ${EASYRSA_DIR}
     
     if [[ -d /usr/share/easy-rsa/3 ]]; then
-        cp -r /usr/share/easy-rsa/3/* ${EASYRSA_DIR}/
+        cp -R /usr/share/easy-rsa/3/* ${EASYRSA_DIR}/
     elif [[ -d /usr/share/easy-rsa ]]; then
-        cp -r /usr/share/easy-rsa/* ${EASYRSA_DIR}/
+        cp -R /usr/share/easy-rsa/* ${EASYRSA_DIR}/
     fi
     
     cd ${EASYRSA_DIR}
