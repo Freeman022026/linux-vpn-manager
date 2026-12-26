@@ -1,0 +1,29 @@
+name: ShellCheck
+
+on:
+  push:
+    paths:
+      - '**.sh'
+  pull_request:
+    paths:
+      - '**.sh'
+
+jobs:
+  shellcheck:
+    name: ShellCheck
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Run ShellCheck
+        uses: ludeeus/action-shellcheck@master
+        with:
+          scandir: '.'
+          severity: warning
+          format: gcc
+        env:
+          SHELLCHECK_OPTS: -e SC1090 -e SC1091 -e SC2034
+          # SC1090/SC1091: Not following dynamic/external sourced files (params, common.sh)
+          # SC2034: Unused variables (many are used after sourcing)
